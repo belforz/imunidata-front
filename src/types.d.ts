@@ -6,10 +6,10 @@ export type GetMode = 'id' | 'estado' | 'vacina' | 'ambos' | 'todos'
 
 export type ImuniData = {
     id: string;
-    município: string;
+    municipio: string;
     estado: string;
     vacina: string;
     dose: string;
     quantidadeAplicada: number;
-    dataRegistro: Date;
+    dataRegistro: string;
 }

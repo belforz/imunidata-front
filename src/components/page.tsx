@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Routers, ROUTES, METHOD_STYLES } from "../routes";
 import { Card } from "./card";
+import { Dashboard } from "./dashboard"; // 1. Importe o componente do seu Dashboard
 import type { GetMode } from "../types";
 
 function computeGetMode(routeId: string): GetMode {
@@ -15,7 +16,12 @@ export default function Page() {
   const [activeId, setActiveId] = useState<string>(ROUTES[0].id);
 
   const activeRoute = ROUTES.find((r) => r.id === activeId)!;
-  const activeStyle = METHOD_STYLES[activeRoute.method];
+  const activeStyle = METHOD_STYLES[activeRoute.method] || {
+    bg: "bg-slate-100",
+    border: "border-slate-300",
+    badge: "bg-slate-500",
+    text: "text-slate-700"
+  };
 
   return (
     <>
@@ -76,9 +82,12 @@ export default function Page() {
             <span className="text-[13px] text-slate-400">{activeRoute.description}</span>
           </div>
 
-          {/* Card Dinamico */}
-          <Card key={activeId} httpMethod={activeRoute.method} getMode={computeGetMode(activeId)} />
-
+          {/* 2. INTERCEPTADOR DINÂMICO: Se a rota ativa for o dashboard, renderiza ele, senão o Card original */}
+          {activeId === "dashboard-vacinacao" ? (
+            <Dashboard />
+          ) : (
+            <Card key={activeId} httpMethod={activeRoute.method} getMode={computeGetMode(activeId)} />
+          )}
 
         </div>
       </main>

@@ -53,6 +53,13 @@ export const METHOD_STYLES: Record<
 
 export const ROUTES: Route[] = [
   {
+    id: "dashboard-vacinacao",
+    method: "PATCH", 
+    path: "/dashboard",
+    label: "Dashboard Geral",
+    description: "Painel analítico com gráficos estatísticos de imunização",
+  },
+  {
     id: "get-vacinacao",
     method: "GET",
     path: "/vacinacao{id}",
