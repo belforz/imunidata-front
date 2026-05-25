@@ -45,18 +45,17 @@ export const Dashboard: React.FC = () => {
 
       const response = await getVacinacaoData();
 
-      const lista = Array.isArray(response)
-        ? response
-        : response?.data || [];
+      const paginated = response?.data;
+      const lista: any[] = Array.isArray(paginated)
+        ? paginated
+        : Array.isArray(paginated?.data)
+          ? paginated.data
+          : [];
 
-      // TOTAL REAL DE DOSES
-      const totalAplicado = lista.reduce(
-        (acc: number, item: any) =>
-          acc + (item.quantidadeAplicada || 0),
-        0
-      );
+      const totalRegistros: number =
+        (paginated?.total as number) ?? lista.length;
 
-      setTotalDoses(totalAplicado);
+      setTotalDoses(totalRegistros);
 
       const agrupaVacina: Record<string, number> = {};
       const agrupaEstado: Record<string, number> = {};
@@ -64,18 +63,15 @@ export const Dashboard: React.FC = () => {
       lista.forEach((item: any) => {
         const vacina = item.vacina;
         const estado = item.estado;
-        const quantidade = item.quantidadeAplicada || 0;
 
-        // SOMA POR VACINA
+        // CONTA POR VACINA
         if (vacina) {
-          agrupaVacina[vacina] =
-            (agrupaVacina[vacina] || 0) + quantidade;
+          agrupaVacina[vacina] = (agrupaVacina[vacina] || 0) + 1;
         }
 
-        // SOMA POR ESTADO
+        // CONTA POR ESTADO
         if (estado) {
-          agrupaEstado[estado] =
-            (agrupaEstado[estado] || 0) + quantidade;
+          agrupaEstado[estado] = (agrupaEstado[estado] || 0) + 1;
         }
       });
 
@@ -326,14 +322,14 @@ export const Dashboard: React.FC = () => {
                 style={{
                   fontSize: '12px'
                 }}
-                tickFormatter={(value) =>
-                  `${(Number(value) / 1000).toFixed(0)}k`
+                tickFormatter={(value: number) =>
+                  `${(value / 1000).toFixed(0)}k`
                 }
               />
 
               <Tooltip
                 formatter={(value) => [
-                  Number(value).toLocaleString('pt-BR'),
+                  Number(value ?? 0).toLocaleString('pt-BR'),
                   'Doses'
                 ]}
               />
@@ -379,7 +375,7 @@ export const Dashboard: React.FC = () => {
                 dataKey="value"
                 nameKey="name"
               >
-                {dadosEstados.map((entry, index) => (
+                {dadosEstados.map((_entry, index) => (
                   <Cell
                     key={`cell-${index}`}
                     fill={
@@ -393,7 +389,7 @@ export const Dashboard: React.FC = () => {
 
               <Tooltip
                 formatter={(value) => [
-                  Number(value).toLocaleString('pt-BR'),
+                  Number(value ?? 0).toLocaleString('pt-BR'),
                   'Doses'
                 ]}
               />
