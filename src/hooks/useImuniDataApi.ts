@@ -5,8 +5,10 @@ import {
   putVacinacaoData,
   deleteVacinacaoData,
   postBodyFileRequest,
+  postBodyCSVFileRequest
 } from "../config/imunidataService";
 import { Notifications } from "../components/notifications";
+import type { VacinacaoParams } from "../types";
 
 type NotifyLevel = "success" | "warn" | "error" | "info";
 
@@ -68,7 +70,7 @@ export function useImuniDataApi() {
     setState({ loading: false, response: undefined, error });
   }
 
-  async function search(params: { id?: string; vacina?: string; estado?: string }, onSuccess?: (res: any) => void) {
+  async function search(params: VacinacaoParams, onSuccess?: (res: any) => void) {
     setLoading();
     try {
       const res = await getVacinacaoData(params);
@@ -97,7 +99,7 @@ export function useImuniDataApi() {
   async function createWithFile(file: File, onSuccess?: (res: any) => void) {
     setLoading();
     try {
-      const res = await postBodyFileRequest(file);
+      const res = await postBodyFileRequest(file) || await postBodyCSVFileRequest(file);
       setSuccess(res.data);
       const status = res.status;
       if (status === 201) notify("success", "Arquivo importado com sucesso", `Status ${status}`);

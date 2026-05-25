@@ -19,34 +19,63 @@ interface FormsProps {
 export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, getMode = "id" }: FormsProps) {
   // GET
   const [getId, setGetId] = useState("");
-  const [getEstado, setGetEstado] = useState("");
-  const [getVacina, setGetVacina] = useState("");
-
-  function normalizeLocalDateTime(value: string) {
-    if (!value) return undefined;
-    // browser `datetime-local` usually yields YYYY-MM-DDTHH:MM
-    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return `${value}:00`;
-    // if user provided only date YYYY-MM-DD
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return `${value}T00:00:00`;
-    return value;
-  }
+  const [getPage, setGetPage] = useState("1");
+  const [fCoDocumento, setFCoDocumento] = useState("");
+  const [fCoPaciente, setFCoPaciente] = useState("");
+  const [fSexo, setFSexo] = useState("");
+  const [fRacaCor, setFRacaCor] = useState("");
+  const [fMunicipio, setFMunicipio] = useState("");
+  const [fEstado, setFEstado] = useState("");
+  const [fIdade, setFIdade] = useState("");
+  const [fEstabelecimento, setFEstabelecimento] = useState("");
+  const [fVacina, setFVacina] = useState("");
+  const [fDataVacina, setFDataVacina] = useState("");
+  const [fDose, setFDose] = useState("");
+  const [fLocalAplicacao, setFLocalAplicacao] = useState("");
+  const [fViaAdministracao, setFViaAdministracao] = useState("");
+  const [fLoteVacina, setFLoteVacina] = useState("");
+  const [fFabricante, setFFabricante] = useState("");
+  const [fEstrategia, setFEstrategia] = useState("");
+  const [fOrigemRegistro, setFOrigemRegistro] = useState("");
 
   // POST
+  const [coDocumento, setCoDocumento] = useState("");
+  const [coPaciente, setCoPaciente] = useState("");
+  const [sexo, setSexo] = useState("");
+  const [racaCor, setRacaCor] = useState("");
   const [municipio, setMunicipio] = useState("");
   const [estado, setEstado] = useState("");
+  const [idade, setIdade] = useState("");
+  const [estabelecimento, setEstabelecimento] = useState("");
   const [vacina, setVacina] = useState("");
+  const [dataVacina, setDataVacina] = useState("");
   const [dose, setDose] = useState("");
-  const [quantidade, setQuantidade] = useState("");
-  const [dataRegistro, setDataRegistro] = useState("");
+  const [localAplicacao, setLocalAplicacao] = useState("");
+  const [viaAdministracao, setViaAdministracao] = useState("");
+  const [loteVacina, setLoteVacina] = useState("");
+  const [fabricante, setFabricante] = useState("");
+  const [estrategia, setEstrategia] = useState("");
+  const [origemRegistro, setOrigemRegistro] = useState("");
 
   // PUT
   const [putId, setPutId] = useState("");
+  const [putCoDocumento, setPutCoDocumento] = useState("");
+  const [putCoPaciente, setPutCoPaciente] = useState("");
+  const [putSexo, setPutSexo] = useState("");
+  const [putRacaCor, setPutRacaCor] = useState("");
   const [putMunicipio, setPutMunicipio] = useState("");
   const [putEstado, setPutEstado] = useState("");
+  const [putIdade, setPutIdade] = useState("");
+  const [putEstabelecimento, setPutEstabelecimento] = useState("");
   const [putVacina, setPutVacina] = useState("");
+  const [putDataVacina, setPutDataVacina] = useState("");
   const [putDose, setPutDose] = useState("");
-  const [putQuantidade, setPutQuantidade] = useState("");
-  const [putDataRegistro, setPutDataRegistro] = useState("");
+  const [putLocalAplicacao, setPutLocalAplicacao] = useState("");
+  const [putViaAdministracao, setPutViaAdministracao] = useState("");
+  const [putLoteVacina, setPutLoteVacina] = useState("");
+  const [putFabricante, setPutFabricante] = useState("");
+  const [putEstrategia, setPutEstrategia] = useState("");
+  const [putOrigemRegistro, setPutOrigemRegistro] = useState("");
 
   // DELETE
   const [deleteId, setDeleteId] = useState("");
@@ -69,12 +98,23 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
     const payload = res.data ?? res;
     if (!payload) return;
     setPutId(payload.id ? String(payload.id) : "");
+    setPutCoDocumento(payload.coDocumento ?? "");
+    setPutCoPaciente(payload.coPaciente ?? "");
+    setPutSexo(payload.sexo ?? "");
+    setPutRacaCor(payload.racaCor ?? "");
     setPutMunicipio(payload.municipio ?? "");
     setPutEstado(payload.estado ?? "");
+    setPutIdade(payload.idade !== undefined ? String(payload.idade) : "");
+    setPutEstabelecimento(payload.estabelecimento ?? "");
     setPutVacina(payload.vacina ?? "");
+    setPutDataVacina(payload.dataVacina ?? "");
     setPutDose(payload.dose ?? "");
-    setPutQuantidade(payload.quantidadeAplicada !== undefined ? String(payload.quantidadeAplicada) : "");
-    setPutDataRegistro(payload.dataRegistro ?? "");
+    setPutLocalAplicacao(payload.localAplicacao ?? "");
+    setPutViaAdministracao(payload.viaAdministracao ?? "");
+    setPutLoteVacina(payload.loteVacina ?? "");
+    setPutFabricante(payload.fabricante ?? "");
+    setPutEstrategia(payload.estrategia ?? "");
+    setPutOrigemRegistro(payload.origemRegistro ?? "");
   }, [response]);
 
   return (
@@ -84,59 +124,103 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
           <SectionTitle>Parametros de Busca</SectionTitle>
           <InfoBox>
             {getMode === "id" && <>O campo Id da Vacinação é obrigatório. Informe o valor e pressione Buscar.</>}
-            {getMode === "estado" && <>Informe o Estado para filtrar as vacinações registradas.</>}
-            {getMode === "vacina" && <>Informe o nome da Vacina para filtrar as vacinações registradas.</>}
-            {getMode === "ambos" && <>Informe o Estado e/ou a Vacina para filtrar as vacinações.</>}
-            {getMode === "todos" && <>Busca todas as vacinações registradas.</>}
+            {getMode === "todos" && <>Busca todas as vacinações com paginação. Informe a página desejada (padrão: 1).</>}
+            {getMode === "filtros" && <>Informe um ou mais campos para filtrar. Todos os campos são opcionais.</>}
           </InfoBox>
-          <div className="flex gap-2.5 mb-6">
-            <Field
-              label="Id da Vacinação (obrigatório)"
-              placeholder="Número inteiro"
-              className="flex-1"
-              value={getId}
-              onChange={setGetId}
-              isVisible={getMode === "id"}
-            />
-            <Field
-              label="Por Estado"
-              placeholder="String"
-              className="flex-1"
-              value={getEstado}
-              onChange={setGetEstado}
-              isVisible={getMode === "estado" || getMode === "ambos"}
-            />
-            <Field
-              label="Por Vacina"
-              placeholder="String"
-              className="flex-1"
-              value={getVacina}
-              onChange={setGetVacina}
-              isVisible={getMode === "vacina" || getMode === "ambos"}
-            />
-            <div className="flex items-end">
-              <Button
-                label="Buscar"
-                colorClass="bg-green-700 hover:bg-green-800"
-                onClick={() => {
-                  if (getMode === "id") onSubmit({ id: getId });
-                  else if (getMode === "estado") onSubmit({ estado: getEstado });
-                  else if (getMode === "vacina") onSubmit({ vacina: getVacina });
-                  else if (getMode === "todos") onSubmit({});
-                  else onSubmit({ estado: getEstado, vacina: getVacina });
-                }}
-                icon={Search}
-                disabled={
-                  loading ||
-                  (getMode === "id" ? !isInteger(getId) :
-                   getMode === "estado" ? !isNonEmpty(getEstado) :
-                   getMode === "vacina" ? !isNonEmpty(getVacina) :
-                   getMode === "todos" ? false :
-                   (!isNonEmpty(getEstado) && !isNonEmpty(getVacina)))
-                }
+
+          {getMode === "id" && (
+            <div className="flex gap-2.5 mb-6">
+              <Field
+                label="Id da Vacinação (obrigatório)"
+                placeholder="Número inteiro"
+                className="flex-1"
+                value={getId}
+                onChange={setGetId}
               />
+              <div className="flex items-end">
+                <Button
+                  label="Buscar"
+                  colorClass="bg-green-700 hover:bg-green-800"
+                  onClick={() => onSubmit({ id: getId })}
+                  icon={Search}
+                  disabled={loading || !isInteger(getId)}
+                />
+              </div>
             </div>
-          </div>
+          )}
+
+          {getMode === "todos" && (
+            <div className="flex gap-2.5 mb-6">
+              <Field
+                label="Página"
+                placeholder="1"
+                type="number"
+                className="flex-1"
+                value={getPage}
+                onChange={setGetPage}
+              />
+              <div className="flex items-end">
+                <Button
+                  label="Buscar"
+                  colorClass="bg-green-700 hover:bg-green-800"
+                  onClick={() => onSubmit({ page: getPage || "1", limit: "10" })}
+                  icon={Search}
+                  disabled={loading}
+                />
+              </div>
+            </div>
+          )}
+
+          {getMode === "filtros" && (
+            <>
+              <div className="grid grid-cols-2 gap-2.5 mb-4">
+                <Field label="Nº Documento" placeholder="String" value={fCoDocumento} onChange={setFCoDocumento} />
+                <Field label="Cód. Paciente" placeholder="String" value={fCoPaciente} onChange={setFCoPaciente} />
+                <Field label="Sexo" placeholder="String" value={fSexo} onChange={setFSexo} />
+                <Field label="Raça/Cor" placeholder="String" value={fRacaCor} onChange={setFRacaCor} />
+                <Field label="Município" placeholder="String" value={fMunicipio} onChange={setFMunicipio} />
+                <Field label="Estado" placeholder="String" value={fEstado} onChange={setFEstado} />
+                <Field label="Idade" placeholder="Número inteiro" type="number" value={fIdade} onChange={setFIdade} />
+                <Field label="Estabelecimento" placeholder="String" value={fEstabelecimento} onChange={setFEstabelecimento} />
+                <Field label="Vacina" placeholder="String" value={fVacina} onChange={setFVacina} />
+                <Field label="Data da Vacina" placeholder="YYYY-MM-DD" type="date" value={fDataVacina} onChange={setFDataVacina} />
+                <Field label="Dose" placeholder="String" value={fDose} onChange={setFDose} />
+                <Field label="Local de Aplicação" placeholder="String" value={fLocalAplicacao} onChange={setFLocalAplicacao} />
+                <Field label="Via de Administração" placeholder="String" value={fViaAdministracao} onChange={setFViaAdministracao} />
+                <Field label="Lote da Vacina" placeholder="String" value={fLoteVacina} onChange={setFLoteVacina} />
+                <Field label="Fabricante" placeholder="String" value={fFabricante} onChange={setFFabricante} />
+                <Field label="Estratégia" placeholder="String" value={fEstrategia} onChange={setFEstrategia} />
+                <Field label="Origem do Registro" placeholder="String" value={fOrigemRegistro} onChange={setFOrigemRegistro} />
+              </div>
+              <div className="flex justify-end mb-6">
+                <Button
+                  label="Buscar"
+                  colorClass="bg-green-700 hover:bg-green-800"
+                  onClick={() => onSubmit({
+                    coDocumento: fCoDocumento || undefined,
+                    coPaciente: fCoPaciente || undefined,
+                    sexo: fSexo || undefined,
+                    racaCor: fRacaCor || undefined,
+                    municipio: fMunicipio || undefined,
+                    estado: fEstado || undefined,
+                    idade: fIdade || undefined,
+                    estabelecimento: fEstabelecimento || undefined,
+                    vacina: fVacina || undefined,
+                    dataVacina: fDataVacina || undefined,
+                    dose: fDose || undefined,
+                    localAplicacao: fLocalAplicacao || undefined,
+                    viaAdministracao: fViaAdministracao || undefined,
+                    loteVacina: fLoteVacina || undefined,
+                    fabricante: fFabricante || undefined,
+                    estrategia: fEstrategia || undefined,
+                    origemRegistro: fOrigemRegistro || undefined,
+                  })}
+                  icon={Search}
+                  disabled={loading}
+                />
+              </div>
+            </>
+          )}
         </div>
       )}
 
@@ -146,19 +230,35 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
 
           {/* Modo manual */}
           <div className="grid grid-cols-2 gap-3.5 mb-4">
+            <Field label="Nº Documento" placeholder="String" value={coDocumento} onChange={setCoDocumento} />
+            <Field label="Cód. Paciente" placeholder="String" value={coPaciente} onChange={setCoPaciente} />
+            <Field label="Sexo" placeholder="String" value={sexo} onChange={setSexo} />
+            <Field label="Raça/Cor" placeholder="String" value={racaCor} onChange={setRacaCor} />
             <Field label="Município" placeholder="String" value={municipio} onChange={setMunicipio} />
             <Field label="Estado" placeholder="String" value={estado} onChange={setEstado} />
+            <Field label="Idade" placeholder="Número inteiro" type="number" value={idade} onChange={setIdade} />
+            <Field label="Estabelecimento" placeholder="String" value={estabelecimento} onChange={setEstabelecimento} />
             <Field label="Vacina" placeholder="String" value={vacina} onChange={setVacina} />
+            <Field label="Data da Vacina" placeholder="YYYY-MM-DD" type="date" value={dataVacina} onChange={setDataVacina} />
             <Field label="Dose" placeholder="String" value={dose} onChange={setDose} />
-            <Field label="Quantidade Aplicada" placeholder="Número inteiro" type="number" value={quantidade} onChange={setQuantidade} />
-            <Field label="Data de Registro" placeholder="YYYY-MM-DDTHH:MM" type="datetime-local" value={dataRegistro} onChange={setDataRegistro} />
+            <Field label="Local de Aplicação" placeholder="String" value={localAplicacao} onChange={setLocalAplicacao} />
+            <Field label="Via de Administração" placeholder="String" value={viaAdministracao} onChange={setViaAdministracao} />
+            <Field label="Lote da Vacina" placeholder="String" value={loteVacina} onChange={setLoteVacina} />
+            <Field label="Fabricante" placeholder="String" value={fabricante} onChange={setFabricante} />
+            <Field label="Estratégia" placeholder="String" value={estrategia} onChange={setEstrategia} />
+            <Field label="Origem do Registro" placeholder="String" value={origemRegistro} onChange={setOrigemRegistro} />
           </div>
           <div className="flex items-center justify-between mb-5">
             <Button
               label="Cadastrar Vacinação"
               colorClass="bg-blue-800 hover:bg-blue-900"
-              onClick={() => onSubmit({ municipio, estado, vacina, dose, quantidadeAplicada: safeParseInt(quantidade), dataRegistro: normalizeLocalDateTime(dataRegistro) })}
-              disabled={loading || !isNonEmpty(municipio) || !isNonEmpty(estado) || !isNonEmpty(vacina) || !isNonEmpty(dose) || !isInteger(quantidade) || !isNonEmpty(dataRegistro)}
+              onClick={() => onSubmit({
+                coDocumento, coPaciente, sexo, racaCor, municipio, estado,
+                idade: safeParseInt(idade), estabelecimento, vacina, dataVacina,
+                dose, localAplicacao, viaAdministracao, loteVacina, fabricante,
+                estrategia, origemRegistro,
+              })}
+              disabled={loading || !isNonEmpty(coDocumento) || !isNonEmpty(coPaciente) || !isNonEmpty(vacina) || !isNonEmpty(dataVacina) || !isNonEmpty(dose)}
             />
           </div>
 
@@ -208,18 +308,37 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
             />
           </div>
           <div className="grid grid-cols-2 gap-3.5 mb-4">
+            <Field label="Nº Documento" placeholder="String" value={putCoDocumento} onChange={setPutCoDocumento} />
+            <Field label="Cód. Paciente" placeholder="String" value={putCoPaciente} onChange={setPutCoPaciente} />
+            <Field label="Sexo" placeholder="String" value={putSexo} onChange={setPutSexo} />
+            <Field label="Raça/Cor" placeholder="String" value={putRacaCor} onChange={setPutRacaCor} />
             <Field label="Município" placeholder="String" value={putMunicipio} onChange={setPutMunicipio} />
             <Field label="Estado" placeholder="String" value={putEstado} onChange={setPutEstado} />
+            <Field label="Idade" placeholder="Número inteiro" type="number" value={putIdade} onChange={setPutIdade} />
+            <Field label="Estabelecimento" placeholder="String" value={putEstabelecimento} onChange={setPutEstabelecimento} />
             <Field label="Vacina" placeholder="String" value={putVacina} onChange={setPutVacina} />
+            <Field label="Data da Vacina" placeholder="YYYY-MM-DD" type="date" value={putDataVacina} onChange={setPutDataVacina} />
             <Field label="Dose" placeholder="String" value={putDose} onChange={setPutDose} />
-            <Field label="Quantidade Aplicada" placeholder="Número inteiro" type="number" value={putQuantidade} onChange={setPutQuantidade} />
-            <Field label="Data de Registro" placeholder="YYYY-MM-DDTHH:MM" type="datetime-local" value={putDataRegistro} onChange={setPutDataRegistro} />
+            <Field label="Local de Aplicação" placeholder="String" value={putLocalAplicacao} onChange={setPutLocalAplicacao} />
+            <Field label="Via de Administração" placeholder="String" value={putViaAdministracao} onChange={setPutViaAdministracao} />
+            <Field label="Lote da Vacina" placeholder="String" value={putLoteVacina} onChange={setPutLoteVacina} />
+            <Field label="Fabricante" placeholder="String" value={putFabricante} onChange={setPutFabricante} />
+            <Field label="Estratégia" placeholder="String" value={putEstrategia} onChange={setPutEstrategia} />
+            <Field label="Origem do Registro" placeholder="String" value={putOrigemRegistro} onChange={setPutOrigemRegistro} />
           </div>
           <Button
             label="Atualizar Vacinação"
             colorClass="bg-amber-600 hover:bg-amber-700"
             icon={LucideSave}
-            onClick={() => onSubmit({ id: putId, municipio: putMunicipio, estado: putEstado, vacina: putVacina, dose: putDose, quantidadeAplicada: safeParseInt(putQuantidade), dataRegistro: normalizeLocalDateTime(putDataRegistro) })}
+            onClick={() => onSubmit({
+              id: putId, coDocumento: putCoDocumento, coPaciente: putCoPaciente,
+              sexo: putSexo, racaCor: putRacaCor, municipio: putMunicipio,
+              estado: putEstado, idade: safeParseInt(putIdade), estabelecimento: putEstabelecimento,
+              vacina: putVacina, dataVacina: putDataVacina, dose: putDose,
+              localAplicacao: putLocalAplicacao, viaAdministracao: putViaAdministracao,
+              loteVacina: putLoteVacina, fabricante: putFabricante,
+              estrategia: putEstrategia, origemRegistro: putOrigemRegistro,
+            })}
             disabled={loading || !isInteger(putId)}
           />
         </>

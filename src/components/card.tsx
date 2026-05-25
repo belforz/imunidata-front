@@ -16,13 +16,8 @@ export function Card({ httpMethod, getMode = "id" }: CardProps) {
 
   function handleSubmit(data: Record<string, unknown>) {
     if (httpMethod === "GET") {
-      search(
-        {
-        id: (data.id as string) || undefined,
-        estado: (data.estado as string) || undefined,
-        vacina: (data.vacina as string) || undefined,
-      });
-
+      const { id, page, ...filtros } = data as Record<string, string>;
+      search({ id: id || undefined, page: page || undefined, ...filtros });
     } else if (httpMethod === "POST") {
       create(data, resetForm);
     } else if (httpMethod === "PUT") {

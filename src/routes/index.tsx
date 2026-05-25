@@ -54,9 +54,9 @@ export const METHOD_STYLES: Record<
 export const ROUTES: Route[] = [
   {
     id: "dashboard-vacinacao",
-    method: "PATCH", 
+    method: "GET", 
     path: "/dashboard",
-    label: "Dashboard Geral",
+    label: "Dashboard Vacinacoes",
     description: "Painel analítico com gráficos estatísticos de imunização",
   },
   {
@@ -91,30 +91,15 @@ export const ROUTES: Route[] = [
     id: "get-vacinacao-todos",
     method: "GET", 
     path: "/vacinacao",
-    label: "Buscar Filtra Todos",
-    description: "Busca todas as vacinações",
-
-  },
-  {
-    id: "get-vacinacao-vacina",
-    method: "GET",
-    path: "/vacinacao?vacina={vacina}",
-    label: "por Vacina",
-    description: "Lista vacinas com filtros opcionais",
-  },
-  {
-    id: "get-vacinacao-estado",
-    method: "GET",
-    path: "/vacinacao?estado={estado}",
-    label: "por Estado",
-    description: "Filtra vacinações por Estado",
+    label: "Buscar Todos Vacinações",
+    description: "Busca todas as vacinações com paginação",
   },
   {
     id: "get-vacinacao-filtros",
     method: "GET",
     path: "/vacinacao?filtros",
     label: "por Filtros",
-    description: "Filtra vacinações por Estado e Vacina",
+    description: "Filtra vacinações por campos opcionais",
   },
 ];
 

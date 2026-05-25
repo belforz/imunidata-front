@@ -1,5 +1,6 @@
 import { imunidataApi } from "../api/axios-config";
 import { Notifications } from "../components/notifications";
+import type { VacinacaoParams } from "../types";
 
 export const checkChatHealth = async() =>{
     try {
@@ -26,7 +27,26 @@ export const postBodyRequest = async( body: any) => {
     }
 }
 
-// POST /para csv ou json de uma vez
+// POST /vacinacao/file para enviar um arquivo CSV com múltiplos registros de vacinação de uma vez só
+export const postBodyCSVFileRequest = async(file: File) => {
+    try {
+        const uploadFile = new FormData();
+        uploadFile.append('file', file);
+
+        const response = await imunidataApi.post('/vacinacao/upload', uploadFile, {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            },
+        });
+        return { data: response.data, status: response.status };
+    } catch(error: any){
+        console.error("Erro ao enviar o arquivo CSV:", error);
+        Notifications("error", "Erro ao enviar o arquivo CSV", error.message);
+        throw error;
+    }
+}
+
+// POST /para json de uma vez
 
 export const postBodyFileRequest = async(file: File) => {
     try {
@@ -60,9 +80,9 @@ export const postBodyFileRequest = async(file: File) => {
                     delete payload['município'];
                 }
                 
-                // Tratar data para remover a hora, caso venha completa (para LocalDate do backend)
-                if (payload.dataRegistro && typeof payload.dataRegistro === 'string') {
-                    payload.dataRegistro = payload.dataRegistro.split('T')[0];
+                // Tratar data para garantir formato YYYY-MM-DD (LocalDate do backend)
+                if (payload.dataVacina && typeof payload.dataVacina === 'string') {
+                    payload.dataVacina = payload.dataVacina.split('T')[0];
                 }
 
                 await postBodyRequest(payload);
@@ -115,35 +135,28 @@ const parseCSV = (text: string): any[] => {
     });
 };
 
-// GET /vacinacao  |  GET /vacinacao?vacina=BCG  |  GET /vacinacao?estado=SP
+// GET /vacinacao/{id}  |  GET /vacinacao?page=N  |  GET /vacinacao?campo=valor...
 
-export const getVacinacaoData = async (params: { id?: string; vacina?: string; estado?: string } = {}) => {
+
+export const getVacinacaoData = async (params: VacinacaoParams = {}) => {
     try {
-        const id = params?.id ?? undefined;
-        const vacina = params?.vacina ?? undefined;
-        const estado = params?.estado ?? undefined;
+        const { id, page, ...filtros } = params;
 
-        const hasId = id !== undefined && String(id).trim() !== "";
-        const hasVacina = vacina !== undefined && String(vacina).trim() !== "";
-        const hasEstado = estado !== undefined && String(estado).trim() !== "";
-
-        // com id
-        if (hasId) {
+        // por id
+        if (id !== undefined && String(id).trim() !== "") {
             const response = await imunidataApi.get(`/vacinacao/${encodeURIComponent(String(id))}`);
-            const payload = Array.isArray(response.data) ? (response.data.length ? response.data[0] : null) : response.data;
+            const payload = Array.isArray(response.data)
+                ? (response.data.length ? response.data[0] : null)
+                : response.data;
             return { data: payload, status: response.status };
         }
 
-        // sem filtro, get all
-        if (!hasVacina && !hasEstado) {
-            const response = await imunidataApi.get("/vacinacao");
-            return { data: response.data, status: response.status };
-        }
-
-        // com filtros opcionais (vacina, estado ou ambos) — sempre construir um único query
+        // paginado ou filtrado
         const query: Record<string, string> = {};
-        if (hasVacina) query.vacina = String(vacina);
-        if (hasEstado) query.estado = String(estado);
+        if (page !== undefined && String(page).trim() !== "") query.page = String(page);
+        Object.entries(filtros).forEach(([k, v]) => {
+            if (v !== undefined && String(v).trim() !== "") query[k] = String(v);
+        });
 
         const queryString = new URLSearchParams(query).toString();
         const url = queryString ? `/vacinacao?${queryString}` : `/vacinacao`;
