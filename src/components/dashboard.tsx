@@ -43,24 +43,28 @@ export const Dashboard: React.FC = () => {
     try {
       setLoading(true);
 
-      const response = await getVacinacaoData();
+      const extractList = (d: any): any[] =>
+        Array.isArray(d) ? d : Array.isArray(d?.data) ? d.data : [];
 
-      const paginated = response?.data;
-      const lista: any[] = Array.isArray(paginated)
-        ? paginated
-        : Array.isArray(paginated?.data)
-          ? paginated.data
-          : [];
+      
+      let allItems: any[] = [];
+      let page = 0;
+      const MAX_PAGES = 100000; 
 
-      const totalRegistros: number =
-        (paginated?.total as number) ?? lista.length;
+      while (page < MAX_PAGES) {
+        const res = await getVacinacaoData({ page: String(page) });
+        const list = extractList(res?.data);
+        if (list.length === 0) break;
+        allItems = allItems.concat(list);
+        page++;
+      }
 
-      setTotalDoses(totalRegistros);
+      setTotalDoses(allItems.length);
 
       const agrupaVacina: Record<string, number> = {};
       const agrupaEstado: Record<string, number> = {};
 
-      lista.forEach((item: any) => {
+      allItems.forEach((item: any) => {
         const vacina = item.vacina;
         const estado = item.estado;
 
