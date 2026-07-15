@@ -34,9 +34,14 @@ export function Card({ httpMethod, getMode = "id" }: CardProps) {
   }
 
   return (
-    <>
-      <Forms key={formKey} httpMethod={httpMethod} loading={loading} onSubmit={handleSubmit} onSubmitFile={createWithFile} getMode={getMode} response={response} />
-      <ResponseArea response={response} loading={loading} error={error} />
-    </>
+    <section aria-label="Painel de operacoes da API Imunidata" aria-busy={loading}>
+      <div role="form" aria-label={`Formulario ${httpMethod} de vacinacao`}>
+        <Forms key={formKey} httpMethod={httpMethod} loading={loading} onSubmit={handleSubmit} onSubmitFile={createWithFile} getMode={getMode} response={response} />
+      </div>
+
+      <div role="status" aria-live="polite" aria-atomic="true" aria-label="Status e retorno da requisicao">
+        <ResponseArea response={response} loading={loading} error={error} />
+      </div>
+    </section>
   );
 }
