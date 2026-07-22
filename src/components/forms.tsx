@@ -132,11 +132,12 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
           {getMode === "id" && (
             <div className="flex gap-2.5 mb-6" role="group" aria-label="Busca por ID da vacinação">
               <Field
-                label="Id da Vacinação (obrigatório)"
+                label="Id da Vacinação"
                 placeholder="Número inteiro"
                 className="flex-1"
                 value={getId}
                 onChange={setGetId}
+                required
               />
               <div className="flex items-end">
                 <Button
@@ -229,19 +230,23 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
         <section role="form" aria-label="Formulário de cadastro de vacinação" aria-busy={loading}>
           <SectionTitle>Adicionar Nova Vacinação</SectionTitle>
 
+          <p className="text-[12px] text-slate-600 mb-4">
+            Os campos marcados com <span className="text-red-700 font-bold" aria-hidden="true">*</span> são obrigatórios.
+          </p>
+
           {/* Modo manual */}
           <div className="grid grid-cols-2 gap-3.5 mb-4">
-            <Field label="Nº Documento" placeholder="String" value={coDocumento} onChange={setCoDocumento} />
-            <Field label="Cód. Paciente" placeholder="String" value={coPaciente} onChange={setCoPaciente} />
+            <Field label="Nº Documento" placeholder="String" value={coDocumento} onChange={setCoDocumento} required />
+            <Field label="Cód. Paciente" placeholder="String" value={coPaciente} onChange={setCoPaciente} required />
             <Field label="Sexo" placeholder="String" value={sexo} onChange={setSexo} />
             <Field label="Raça/Cor" placeholder="String" value={racaCor} onChange={setRacaCor} />
             <Field label="Município" placeholder="String" value={municipio} onChange={setMunicipio} />
             <Field label="Estado" placeholder="String" value={estado} onChange={setEstado} />
             <Field label="Idade" placeholder="Número inteiro" type="number" value={idade} onChange={setIdade} />
             <Field label="Estabelecimento" placeholder="String" value={estabelecimento} onChange={setEstabelecimento} />
-            <Field label="Vacina" placeholder="String" value={vacina} onChange={setVacina} />
-            <Field label="Data da Vacina" placeholder="YYYY-MM-DD" type="date" value={dataVacina} onChange={setDataVacina} />
-            <Field label="Dose" placeholder="String" value={dose} onChange={setDose} />
+            <Field label="Vacina" placeholder="String" value={vacina} onChange={setVacina} required />
+            <Field label="Data da Vacina" placeholder="YYYY-MM-DD" type="date" value={dataVacina} onChange={setDataVacina} required />
+            <Field label="Dose" placeholder="String" value={dose} onChange={setDose} required />
             <Field label="Local de Aplicação" placeholder="String" value={localAplicacao} onChange={setLocalAplicacao} />
             <Field label="Via de Administração" placeholder="String" value={viaAdministracao} onChange={setViaAdministracao} />
             <Field label="Lote da Vacina" placeholder="String" value={loteVacina} onChange={setLoteVacina} />
@@ -266,7 +271,7 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
           {/* Separador */}
           <div className="flex items-center gap-3 my-2">
             <div className="flex-1 h-px bg-slate-200" />
-            <span className="text-[11px] text-slate-400 uppercase tracking-widest font-medium">ou via arquivo</span>
+            <span className="text-[11px] text-slate-600 uppercase tracking-widest font-medium">ou via arquivo</span>
             <div className="flex-1 h-px bg-slate-200" />
           </div>
 
@@ -307,7 +312,7 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
             />
             <Button
               label="Buscar"
-              colorClass="bg-amber-600 hover:bg-amber-700"
+              colorClass="bg-amber-700 hover:bg-amber-800"
               onClick={() => onSubmit({ id: putId })}
               icon={Search}
               disabled={loading || !isInteger(putId)}
@@ -359,14 +364,15 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
             vinculados ao paciente antes de continuar.
           </WarnBox>
           <div className="grid grid-cols-2 gap-3.5 mb-4">
-            <Field label="ID do Vacinacao" placeholder="Numero inteiro" value={deleteId} onChange={setDeleteId} />
+            <Field label="ID do Vacinacao" placeholder="Numero inteiro" value={deleteId} onChange={setDeleteId} required />
           </div>
           <Field
-            label="Motivo da exclusão (Obrigatório)"
+            label="Motivo da exclusão"
             options={["Erro na vacinação", "Cadastro duplicado", "Erro de cadastro", "Solicitação judicial"]}
             className="mb-4"
             value={motivo}
             onChange={setMotivo}
+            required
           />
           <Field
             label='Digite "CONFIRMAR" para prosseguir'
@@ -374,6 +380,7 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
             className="mb-5"
             value={confirmar}
             onChange={setConfirmar}
+            required
           />
           <Button
             label="Excluir Vacinação"

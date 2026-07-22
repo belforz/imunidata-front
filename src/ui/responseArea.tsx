@@ -7,7 +7,7 @@ interface ResponseAreaProps {
 export function ResponseArea({ response, loading, error }: ResponseAreaProps) {
   function renderContent() {
     if (loading) return <span role="status" aria-live="polite" className="font-mono text-[12.5px] text-slate-400 italic">Carregando...</span>;
-    if (error) return <span role="alert" aria-live="assertive" className="font-mono text-[12.5px] text-red-400">{error}</span>;
+    if (error) return <span role="alert" aria-live="assertive" className="font-mono text-[12.5px] text-red-400"><strong className="font-bold">Erro:</strong> {error}</span>;
     if (response === undefined) return <span role="status" aria-live="polite" className="font-mono text-[12.5px] text-slate-500 italic">Aguardando requisição...</span>;
     if (response === null) return <span role="status" aria-live="polite" className="font-mono text-[12.5px] text-slate-400 italic">Nenhum resultado encontrado.</span>;
     return (
@@ -29,7 +29,7 @@ export function ResponseArea({ response, loading, error }: ResponseAreaProps) {
         aria-live="polite"
         aria-atomic="false"
       >
-        <span className="absolute top-2 right-3 text-[10px] font-semibold text-slate-600 tracking-widest">
+        <span className="absolute top-2 right-3 text-[10px] font-semibold text-slate-400 tracking-widest">
           JSON
         </span>
         {renderContent()}

@@ -29,13 +29,16 @@ export const Dashboard: React.FC = () => {
 
   const [dadosEstados, setDadosEstados] = useState<ChartData[]>([]);
 
+  // Paleta categórica validada para daltonismo (protan/deutan/tritan) — evita
+  // pares vermelho/verde adjacentes. As fatias também recebem rótulo de texto,
+  // então a cor nunca é a única forma de identificar o estado (WCAG 1.4.1).
   const CORES_PIE = [
-    '#10B981',
-    '#F59E0B',
-    '#EF4444',
-    '#8B5CF6',
-    '#3B82F6',
-    '#EC4899'
+    '#2a78d6', // azul
+    '#eb6834', // laranja
+    '#1baf7a', // água
+    '#eda100', // amarelo
+    '#e87ba4', // magenta
+    '#4a3aa7'  // violeta
   ];
 
  useEffect(() => {
@@ -157,7 +160,7 @@ export const Dashboard: React.FC = () => {
 
         <p
           style={{
-            color: '#64748b',
+            color: '#475569',
             margin: 0
           }}
         >
@@ -437,10 +440,20 @@ export const Dashboard: React.FC = () => {
                 paddingAngle={5}
                 dataKey="value"
                 nameKey="name"
+                // rótulo direto em cada fatia: identifica o estado por texto,
+                // não apenas pela cor (WCAG 1.4.1)
+                label={({ name, percent }) =>
+                  `${name} ${((percent ?? 0) * 100).toFixed(0)}%`
+                }
+                labelLine={{ stroke: '#94a3b8' }}
+                style={{ fontSize: '12px' }}
               >
                 {dadosEstados.map((_entry, index) => (
                   <Cell
                     key={`cell-${index}`}
+                    // contorno branco separa fatias adjacentes (contraste de forma)
+                    stroke="#ffffff"
+                    strokeWidth={2}
                     fill={
                       CORES_PIE[
                         index % CORES_PIE.length

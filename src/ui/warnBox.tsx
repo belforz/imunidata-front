@@ -9,7 +9,7 @@ export function WarnBox({ children }: { children: React.ReactNode }) {
       aria-live="assertive"
       aria-atomic="true"
     >
-      <Icons size="16px" color="#e6dc72" LucideIcon={LucideTriangleAlert} />
+      <Icons size="16px" color="#B91C1C" LucideIcon={LucideTriangleAlert} />
       <p className="text-[12.5px] text-red-700 leading-relaxed">{children}</p>
     </div>
   );
