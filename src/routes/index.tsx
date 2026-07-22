@@ -1,3 +1,5 @@
+import { useRef } from "react";
+
 type HttpMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 
 interface Route {
@@ -104,16 +106,67 @@ export const ROUTES: Route[] = [
 ];
 
 export function Routers({ routes, activeId, onActiveChange }: { routes: Route[], activeId: string, onActiveChange: (id: string) => void }) {
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  function focusAndActivate(nextIndex: number) {
+    const nextRoute = routes[nextIndex];
+    if (!nextRoute) return;
+    onActiveChange(nextRoute.id);
+    requestAnimationFrame(() => {
+      tabRefs.current[nextIndex]?.focus();
+    });
+  }
+
+  function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) {
+    if (routes.length === 0) return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      const nextIndex = (currentIndex + 1) % routes.length;
+      focusAndActivate(nextIndex);
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      const nextIndex = (currentIndex - 1 + routes.length) % routes.length;
+      focusAndActivate(nextIndex);
+      return;
+    }
+    if (event.key === "Home") {
+      event.preventDefault();
+      focusAndActivate(0);
+      return;
+    }
+    if (event.key === "End") {
+      event.preventDefault();
+      focusAndActivate(routes.length - 1);
+    }
+  }
 
   return (
-    <div className="flex items-end gap-1 border-b-2 border-blue-800 overflow-x-auto">
-      {routes.map((route) => {
+    <div
+      className="flex items-end gap-1 border-b-2 border-blue-800 overflow-x-auto"
+      role="tablist"
+      aria-label="Navegação de endpoints"
+      aria-orientation="horizontal"
+    >
+      {routes.map((route, index) => {
         const isActive = route.id === activeId;
         const ms = METHOD_STYLES[route.method as HttpMethod];
+        const tabId = `tab-${route.id}`;
+        const panelId = `panel-${route.id}`;
         return (
           <button
             key={route.id}
+            ref={(el) => {
+              tabRefs.current[index] = el;
+            }}
             onClick={() => onActiveChange(route.id)}
+            onKeyDown={(event) => handleTabKeyDown(event, index)}
+            role="tab"
+            id={tabId}
+            aria-selected={isActive}
+            aria-controls={panelId}
+            tabIndex={isActive ? 0 : -1}
             className={[
               "flex flex-col gap-1 min-w-[140px] rounded-t-lg px-4 py-2.5 text-left",
               "transition-colors duration-100",

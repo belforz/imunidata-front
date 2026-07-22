@@ -35,8 +35,12 @@ export function Card({ httpMethod, getMode = "id" }: CardProps) {
 
   return (
     <>
-      <Forms key={formKey} httpMethod={httpMethod} loading={loading} onSubmit={handleSubmit} onSubmitFile={createWithFile} getMode={getMode} response={response} />
-      <ResponseArea response={response} loading={loading} error={error} />
+      <section role="region" aria-label="Formulário de operação da API">
+        <Forms key={formKey} httpMethod={httpMethod} loading={loading} onSubmit={handleSubmit} onSubmitFile={createWithFile} getMode={getMode} response={response} />
+      </section>
+      <section role="region" aria-label="Resultado da operação">
+        <ResponseArea response={response} loading={loading} error={error} />
+      </section>
     </>
   );
 }

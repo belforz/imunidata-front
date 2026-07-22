@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Routers, ROUTES, METHOD_STYLES } from "../routes";
 import { Card } from "./card";
 import { Dashboard } from "./dashboard"; // 1. Importe o componente do seu Dashboard
@@ -12,6 +12,7 @@ function computeGetMode(routeId: string): GetMode {
 
 export default function Page() {
   const [activeId, setActiveId] = useState<string>(ROUTES[0].id);
+  const panelRef = useRef<HTMLElement | null>(null);
 
   const activeRoute = ROUTES.find((r) => r.id === activeId)!;
   const activeStyle = METHOD_STYLES[activeRoute.method] || {
@@ -20,6 +21,12 @@ export default function Page() {
     badge: "bg-slate-500",
     text: "text-slate-700"
   };
+  const panelId = `panel-${activeId}`;
+  const tabId = `tab-${activeId}`;
+
+  useEffect(() => {
+    panelRef.current?.focus();
+  }, [activeId]);
 
   return (
     <>
@@ -34,6 +41,8 @@ export default function Page() {
       <header
         className="h-16 flex items-center gap-5 px-6"
         style={{ background: "#1351B4" }}
+        role="banner"
+        aria-label="Cabeçalho institucional"
       >
         <div className="flex items-center gap-4">
           <div className="w-10 h-10 bg-white rounded flex items-center justify-center flex-shrink-0">
@@ -56,11 +65,20 @@ export default function Page() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-5 py-7">
+      <main className="max-w-5xl mx-auto px-5 py-7" aria-label="Conteúdo principal da API ImuniData">
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          Seção ativa: {activeRoute.label}
+        </p>
         {/* TAB BAR */}
         <Routers routes={ROUTES} activeId={activeId} onActiveChange={setActiveId} />
         {/* CONTEUDO */}
-        <div
+        <section
+          ref={panelRef}
+          id={panelId}
+          role="tabpanel"
+          aria-labelledby={tabId}
+          aria-live="polite"
+          tabIndex={-1}
           className="bg-white border-[1.5px] border-blue-800 border-t-0 rounded-b-xl p-7"
           style={{ boxShadow: '0 6px 24px rgba(19, 81, 180, 0.07)' }}
         >
@@ -87,7 +105,7 @@ export default function Page() {
             <Card key={activeId} httpMethod={activeRoute.method} getMode={computeGetMode(activeId)} />
           )}
 
-        </div>
+        </section>
       </main>
 
 

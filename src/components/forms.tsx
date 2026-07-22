@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { LucideSave, Search } from "lucide-react";
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
@@ -17,6 +17,7 @@ interface FormsProps {
 }
 
 export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, getMode = "id" }: FormsProps) {
+  const uploadInputId = useId();
   // GET
   const [getId, setGetId] = useState("");
   const [getPage, setGetPage] = useState("1");
@@ -120,7 +121,7 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
   return (
     <>
       {httpMethod === "GET" && (
-        <div className="flex flex-col gap-5">
+        <section className="flex flex-col gap-5" role="form" aria-label="Formulário de busca" aria-busy={loading}>
           <SectionTitle>Parametros de Busca</SectionTitle>
           <InfoBox>
             {getMode === "id" && <>O campo Id da Vacinação é obrigatório. Informe o valor e pressione Buscar.</>}
@@ -129,7 +130,7 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
           </InfoBox>
 
           {getMode === "id" && (
-            <div className="flex gap-2.5 mb-6">
+            <div className="flex gap-2.5 mb-6" role="group" aria-label="Busca por ID da vacinação">
               <Field
                 label="Id da Vacinação (obrigatório)"
                 placeholder="Número inteiro"
@@ -150,7 +151,7 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
           )}
 
           {getMode === "todos" && (
-            <div className="flex gap-2.5 mb-6">
+            <div className="flex gap-2.5 mb-6" role="group" aria-label="Busca paginada de vacinações">
               <Field
                 label="Página"
                 placeholder="1"
@@ -172,7 +173,7 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
           )}
 
           {getMode === "filtros" && (
-            <>
+            <section role="group" aria-label="Busca por filtros opcionais">
               <div className="grid grid-cols-2 gap-2.5 mb-4">
                 <Field label="Nº Documento" placeholder="String" value={fCoDocumento} onChange={setFCoDocumento} />
                 <Field label="Cód. Paciente" placeholder="String" value={fCoPaciente} onChange={setFCoPaciente} />
@@ -219,13 +220,13 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
                   disabled={loading}
                 />
               </div>
-            </>
+            </section>
           )}
-        </div>
+        </section>
       )}
 
       {httpMethod === "POST" && (
-        <>
+        <section role="form" aria-label="Formulário de cadastro de vacinação" aria-busy={loading}>
           <SectionTitle>Adicionar Nova Vacinação</SectionTitle>
 
           {/* Modo manual */}
@@ -271,25 +272,30 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
 
           {/* Upload JSON / CSV */}
           <div className="mt-3">
-            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">
+            <label htmlFor={uploadInputId} className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">
               Importar arquivo JSON ou CSV
             </label>
             <input
+              id={uploadInputId}
               type="file"
               accept=".json,.csv"
               disabled={loading}
+              aria-describedby="upload-arquivo-ajuda"
               className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-800 hover:file:bg-blue-100 disabled:opacity-50 disabled:cursor-not-allowed"
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) onSubmitFile?.(file);
               }}
             />
+            <p id="upload-arquivo-ajuda" className="sr-only">
+              Selecione um arquivo no formato JSON ou CSV para importação em lote.
+            </p>
           </div>
-        </>
+        </section>
       )}
 
       {httpMethod === "PUT" && (
-        <>
+        <section role="form" aria-label="Formulário de atualização de vacinação" aria-busy={loading}>
           <SectionTitle>Atualizar Vacinação</SectionTitle>
           <div className="flex gap-2.5 mb-5 items-end">
             <Field
@@ -341,11 +347,11 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
             })}
             disabled={loading || !isInteger(putId)}
           />
-        </>
+        </section>
       )}
 
       {httpMethod === "DELETE" && (
-        <>
+        <section role="form" aria-label="Formulário de exclusão de vacinação" aria-busy={loading}>
           <SectionTitle>Excluir Vacinação</SectionTitle>
           <WarnBox>
             Ação irreversível. Este registro será excluído permanentemente do
@@ -375,7 +381,7 @@ export function Forms({ httpMethod, loading, onSubmit, onSubmitFile, response, g
             onClick={() => onSubmit({ id: deleteId, motivo, confirmar })}
             disabled={loading || confirmar !== "CONFIRMAR" || !isInteger(deleteId)}
           />
-        </>
+        </section>
       )}
     </>
   );
