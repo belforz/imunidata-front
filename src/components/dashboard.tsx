@@ -175,6 +175,7 @@ export const Dashboard: React.FC = () => {
       >
         {/* CARD 1 */}
         <div
+          aria-labelledby="titulo-doses"
           style={{
             flex: '1',
             minWidth: '220px',
@@ -186,6 +187,7 @@ export const Dashboard: React.FC = () => {
           }}
         >
           <h4
+            id="titulo-doses"
             style={{
               margin: '0 0 10px 0',
               color: '#64748b',
@@ -197,6 +199,7 @@ export const Dashboard: React.FC = () => {
           </h4>
 
           <span
+            aria-label={`${totalDoses.toLocaleString('pt-BR')} doses aplicadas`}
             style={{
               fontSize: '28px',
               fontWeight: 'bold',
@@ -209,6 +212,7 @@ export const Dashboard: React.FC = () => {
 
         {/* CARD 2 */}
         <div
+          aria-labelledby="titulo-tipos-vacinas"
           style={{
             flex: '1',
             minWidth: '220px',
@@ -220,6 +224,7 @@ export const Dashboard: React.FC = () => {
           }}
         >
           <h4
+            id="titulo-tipos-vacinas"
             style={{
               margin: '0 0 10px 0',
               color: '#64748b',
@@ -231,6 +236,7 @@ export const Dashboard: React.FC = () => {
           </h4>
 
           <span
+            aria-label={`${dadosVacinas.length} tipos de vacinas`}
             style={{
               fontSize: '28px',
               fontWeight: 'bold',
@@ -243,6 +249,7 @@ export const Dashboard: React.FC = () => {
 
         {/* CARD 3 */}
         <div
+          aria-labelledby="titulo-estados"
           style={{
             flex: '1',
             minWidth: '220px',
@@ -254,6 +261,7 @@ export const Dashboard: React.FC = () => {
           }}
         >
           <h4
+            id="titulo-estados"
             style={{
               margin: '0 0 10px 0',
               color: '#64748b',
@@ -265,6 +273,7 @@ export const Dashboard: React.FC = () => {
           </h4>
 
           <span
+            aria-label={`${dadosEstados.length} estados engajados`}
             style={{
               fontSize: '28px',
               fontWeight: 'bold',
