@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Routers, ROUTES, METHOD_STYLES } from "../routes";
 import { Card } from "./card";
 import { Dashboard } from "./dashboard"; // 1. Importe o componente do seu Dashboard
+import { AccessibilityMenu } from "./accessibilityMenu";
 import type { GetMode } from "../types";
 
 function computeGetMode(routeId: string): GetMode {
@@ -46,14 +47,17 @@ export default function Page() {
 
           <div className="w-px h-8 bg-white/25" />
           <div>
-            <p className="text-[10px] text-white/65 uppercase tracking-widest font-medium">
+            <p className="text-[10px] text-white/80 uppercase tracking-widest font-medium">
               Ministério da Saúde
             </p>
-            <p className="text-[15px] text-white/65 uppercase tracking-widest font-medium">
+            <p className="text-[15px] text-white uppercase tracking-widest font-medium">
               ImuniData API
             </p>
           </div>
         </div>
+
+        {/* Menu de acessibilidade de cores (daltonismo) */}
+        <AccessibilityMenu />
       </header>
 
       <main className="max-w-5xl mx-auto px-5 py-7">
@@ -77,7 +81,7 @@ export default function Page() {
                 {activeRoute.path}
               </code>
             </div>
-            <span className="text-[13px] text-slate-400">{activeRoute.description}</span>
+            <span className="text-[13px] text-slate-600">{activeRoute.description}</span>
           </div>
 
           {/* 2. INTERCEPTADOR DINÂMICO: Se a rota ativa for o dashboard, renderiza ele, senão o Card original */}
