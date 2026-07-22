@@ -32,7 +32,7 @@ export const METHOD_STYLES: Record<
     text: "text-blue-800",
   },
   PUT: {
-    badge: "bg-amber-600",
+    badge: "bg-amber-700",
     bg: "bg-amber-50",
     border: "border-amber-300",
     text: "text-amber-800",
@@ -131,12 +131,12 @@ export function Routers({ routes, activeId, onActiveChange }: { routes: Route[],
               className={`text-[13px] leading-tight ${
                 isActive
                   ? "font-semibold text-slate-800"
-                  : "font-normal text-slate-500"
+                  : "font-normal text-slate-600"
               }`}
             >
               {route.label}
             </span>
-            <span className="font-mono text-[10.5px] text-slate-400">
+            <span className="font-mono text-[10.5px] text-slate-600">
               /{route.path.split("/").at(-1)}
             </span>
           </button>

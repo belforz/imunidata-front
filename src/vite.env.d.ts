@@ -18,4 +18,5 @@ export interface FieldProps {
   value?: string;
   onChange?: (value: string) => void;
   isVisible?: boolean;
+  required?: boolean;
 }
