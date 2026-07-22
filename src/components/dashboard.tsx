@@ -164,6 +164,8 @@ export const Dashboard: React.FC = () => {
 
       {/* CARDS */}
       <div
+        role="region"
+        aria-label="Resumo das métricas"
         style={{
           display: 'flex',
           gap: '20px',
