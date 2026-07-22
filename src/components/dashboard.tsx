@@ -142,15 +142,18 @@ export const Dashboard: React.FC = () => {
       }}
     >
       {/* HEADER */}
-      <header style={{ marginBottom: '30px' }}>
-        <h1
-          style={{
-            color: '#0f62fe',
-            margin: '0 0 5px 0'
-          }}
-        >
-          ImuniData Dashboard
-        </h1>
+      <header 
+        aria-labelledby="dashboard-title"
+        style={{ marginBottom: '30px' }}>
+          <h1
+            id="dashboard-title"
+            style={{
+              color: '#0f62fe',
+              margin: '0 0 5px 0'
+            }}
+          >
+            ImuniData Dashboard
+          </h1>
 
         <p
           style={{
