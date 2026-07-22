@@ -47,6 +47,7 @@ function readStoredMode(): VisionMode {
 export function AccessibilityMenu() {
   const [mode, setMode] = useState<VisionMode>("normal");
   const [open, setOpen] = useState(false);
+  const [liveMessage, setLiveMessage] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
 
   // carrega a preferência salva
@@ -66,6 +67,13 @@ export function AccessibilityMenu() {
     return () => {
       root.style.filter = "";
     };
+  }, [mode]);
+
+  // anuncia para leitor de tela qual modo ficou ativo e sua característica
+  useEffect(() => {
+    const selected = MODES.find((m) => m.id === mode);
+    if (!selected) return;
+    setLiveMessage(`Modo de visão selecionado: ${selected.label}. ${selected.hint}.`);
   }, [mode]);
 
   // fecha ao clicar fora ou pressionar Esc
@@ -96,7 +104,7 @@ export function AccessibilityMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Ajustes de acessibilidade de cores"
+        aria-label={`Ajustes de acessibilidade de cores. Modo atual: ${current.label}. ${current.hint}.`}
         className="flex items-center gap-2 rounded-md border border-white/50 bg-white/10 px-3 py-1.5 text-white text-[13px] font-medium hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white"
       >
         <Icons LucideIcon={Eye} size="16px" color="currentColor" />
@@ -124,6 +132,7 @@ export function AccessibilityMenu() {
                     type="button"
                     role="menuitemradio"
                     aria-checked={selected}
+                    aria-label={`${m.label}. ${m.hint}${selected ? ". Selecionado." : ""}`}
                     onClick={() => {
                       setMode(m.id);
                       setOpen(false);
@@ -148,6 +157,10 @@ export function AccessibilityMenu() {
           </ul>
         </div>
       )}
+
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {liveMessage}
+      </p>
 
       {/* Filtros SVG de correção de cor (daltonização). aria-hidden e fora de fluxo. */}
       <svg
