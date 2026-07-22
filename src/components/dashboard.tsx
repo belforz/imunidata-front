@@ -289,7 +289,8 @@ export const Dashboard: React.FC = () => {
       </div>
 
       {/* GRÁFICOS */}
-      <div
+      <section
+        aria-label="Visualizações estatísticas"
         style={{
           display: 'grid',
           gridTemplateColumns:
@@ -468,7 +469,7 @@ export const Dashboard: React.FC = () => {
           </ResponsiveContainer>
         </section>
 
-      </div>
+      </section>
     </main>
   );
 };
