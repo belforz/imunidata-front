@@ -116,6 +116,9 @@ export const Dashboard: React.FC = () => {
   if (loading) {
     return (
       <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
         style={{
           padding: '40px',
           textAlign: 'center',
