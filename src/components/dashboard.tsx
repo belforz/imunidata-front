@@ -295,7 +295,9 @@ export const Dashboard: React.FC = () => {
         }}
       >
         {/* BARRAS */}
-        <div
+        <section
+          aria-labelledby="grafico-imunizantes-titulo"
+          aria-describedby="grafico-imunizantes-descricao"
           style={{
             backgroundColor: '#fff',
             padding: '20px',
@@ -305,6 +307,7 @@ export const Dashboard: React.FC = () => {
           }}
         >
           <h3
+            id="grafico-imunizantes-titulo"
             style={{
               fontSize: '16px',
               color: '#1e293b',
@@ -313,6 +316,23 @@ export const Dashboard: React.FC = () => {
           >
             Métricas por Imunizante
           </h3>
+          <p
+            id="grafico-imunizantes-descricao"
+            style={{
+              position: 'absolute',
+              width: '1px',
+              height: '1px',
+              padding: 0,
+              margin: '-1px',
+              overflow: 'hidden',
+              clip: 'rect(0,0,0,0)',
+              whiteSpace: 'nowrap',
+              border: 0
+            }}
+          >
+            Gráfico de barras com {dadosVacinas.length} imunizantes cadastrados.
+            O gráfico apresenta a quantidade de doses aplicadas para cada imunizante.
+          </p>
 
           <ResponsiveContainer width="100%" height="85%">
             <BarChart
@@ -361,10 +381,12 @@ export const Dashboard: React.FC = () => {
               />
             </BarChart>
           </ResponsiveContainer>
-        </div>
+        </section>
 
         {/* PIZZA */}
-        <div
+        <section
+          aria-labelledby="grafico-estados-titulo"
+          aria-describedby="grafico-estados-descricao"
           style={{
             backgroundColor: '#fff',
             padding: '20px',
@@ -374,6 +396,7 @@ export const Dashboard: React.FC = () => {
           }}
         >
           <h3
+            id="grafico-estados-titulo"
             style={{
               fontSize: '16px',
               color: '#1e293b',
@@ -382,6 +405,22 @@ export const Dashboard: React.FC = () => {
           >
             Distribuição Territorial (UF)
           </h3>
+          <p
+            id="grafico-estados-descricao"
+            style={{
+              position: 'absolute',
+              width: '1px',
+              height: '1px',
+              padding: 0,
+              margin: '-1px',
+              overflow: 'hidden',
+              clip: 'rect(0,0,0,0)',
+              whiteSpace: 'nowrap',
+              border: 0
+            }}
+          >
+            Gráfico de pizza mostrando a distribuição de doses em {dadosEstados.length} estados.
+          </p>
 
           <ResponsiveContainer width="100%" height="85%">
             <PieChart>
@@ -424,8 +463,8 @@ export const Dashboard: React.FC = () => {
               />
             </PieChart>
           </ResponsiveContainer>
-        </div>
-        
+        </section>
+
       </div>
     </main>
   );
