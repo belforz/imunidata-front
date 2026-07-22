@@ -128,7 +128,9 @@ export const Dashboard: React.FC = () => {
   }
 
   return (
-    <div
+    <main
+      aria-label="Dashboard do ImuniData"
+      aria-busy={loading}
       style={{
         padding: '30px',
         fontFamily: 'sans-serif',
@@ -411,7 +413,7 @@ export const Dashboard: React.FC = () => {
         </div>
         
       </div>
-    </div>
+    </main>
   );
 };
 
